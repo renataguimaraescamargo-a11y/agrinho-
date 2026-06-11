@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Completo Unificado</title>
+    
+    <!-- ESTILO CSS -->
+    <style>
+        /* Configurações Globais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark-mode {
+            background-color: #121212;
+            color: #f8f9fa;
+        }
+
+        /* Menu de Navegação */
+        header {
+            background-color: #1e293b;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode header {
+            background-color: #0f172a;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 1rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        .theme-btn {
+            background-color: #38bdf8;
+            color: #1e293b;
+            border: none;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Banner Principal */
+        .hero {
+            text-align: center;
+            padding: 6rem 1rem;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Container de Conteúdo */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 1rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: #3b82f6;
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Cards e Recursos */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        body.dark-mode .card {
+            background: #1e1e1e;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        /* Galeria Interativa */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .gallery-item:hover {
+            opacity: 0.8;
+        }
+
+        /* Formulário de Contato */
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        body.dark-mode form {
+            background: #1e1e1e;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: transparent;
+            color: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: 2px solid #3b82f6;
+        }
+
+        button.submit-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.75rem 2rem;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+
+        button.submit-btn:hover {
+            background: #2563eb;
+        }
+
+        /* Rodapé */
+        footer {
+            background: #1e293b;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ESTRUTURA HTML -->
+    <header>
+        <h3>MeuProjeto</h3>
+        <nav>
+            <a href="#sobre">Sobre</a>
+            <a href="#galeria">Galeria</a>
+            <a href="#contato">Contato</a>
+        </nav>
+        <button class="theme-btn" id="themeToggle">Modo Escuro</button>
+    </header>
+
+    <section class="hero">
+        <h1>Construindo Ideias Modernas</h1>
+        <p>HTML5, CSS3 e JavaScript trabalhando juntos em um único arquivo de alta performance.</p>
+    </section>
+
+    <div class="container">
+        
+        <!-- Seção Sobre / Recursos -->
+        <section id="sobre">
+            <h2>Nossos Serviços</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Design Responsivo</h3>
+                    <p>O site se adapta automaticamente a qualquer tamanho de tela, desde celulares até desktops.</p>
+                </div>
+                <div class="card">
+                    <h3>Performance</h3>
+                    <p>Código limpo, leve e otimizado para carregar de forma instantânea no navegador.</p>
+                </div>
+                <div class="card">
+                    <h3>Estilo Fluido</h3>
+                    <p>Alternância dinâmica de temas claro e escuro sem recarregar ou travar a página.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Galeria -->
+        <section id="galeria">
+            <h2>Galeria de Fotos</h2>
+            <div class="gallery-grid">
+                <img src="https://unsplash.com" alt="Código" class="gallery-item">
+                <img src="https://unsplash.com" alt="Tecnologia" class="gallery-item">
+                <img src="https://unsplash.com" alt="Design" class="gallery-item">
+                <img src="https://unsplash.com" alt="Desenvolvimento" class="gallery-item">
+            </div>
+        </section>
+
+        <!-- Seção Contato -->
+        <section id="contato">
+            <h2>Fale Conosco</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Nome:</label>
+                    <input type="text" id="name" required placeholder="Seu nome completo">
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail:</label>
+                    <input type="email" id="email" required placeholder="seuemail@provedor.com">
+                </div>
+                <div class="form-group">
+                    <label for="message">Mensagem:</label>
+                    <textarea id="message" rows="5" required placeholder="Escreva sua mensagem aqui..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Enviar Mensagem</button>
+            </form>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 MeuProjeto Web. Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- SCRIPT JAVASCRIPT -->
+    <script>
+        // Elementos da Interface
+        const themeToggle = document.getElementById('themeToggle');
+        const contactForm = document.getElementById('contactForm');
+
+        // Alternador de Modo Claro / Escuro
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.textContent = 'Modo Claro';
+                themeToggle.style.backgroundColor = '#ffffff';
+                themeToggle.style.color = '#121212';
+            } else {
+                themeToggle.textContent = 'Modo Escuro';
+                themeToggle.style.backgroundColor = '#38bdf8';
+                themeToggle.style.color = '#1e293b';
+            }
+        });
+
+        // Validação e Envio do Formulário de Contato
+        contactForm.addEventListener('submit', (event) => {
+            event.preventDefault(); // Impede o recarregamento da página
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+
+            // Alerta simulando o envio com sucesso
+            alert(`Obrigado pelo contato, ${name}! Sua mensagem foi validada e enviada com sucesso para o e-mail: ${email}.`);
+            
+            contactForm.reset(); // Limpa os campos preenchidos
+        });
+
+        // Interação ao clicar nas imagens da galeria
+        document.querySelectorAll('.gallery-item').forEach(item => {
